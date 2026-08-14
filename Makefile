@@ -16,6 +16,7 @@ vim_session:
 ### Makestuff
 
 Sources += Makefile
+Sources += index.html style.css game.js claude.MD
 
 Ignore += makestuff
 msrepo = https://github.com/dushoff

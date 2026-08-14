@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>xGo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>xGo</h1>
+
+  <div id="controls">
+    <label for="size">Board size:</label>
+    <input type="number" id="size" min="5" max="25" value="19">
+    <button id="newGame">New game</button>
+    <button id="pass">Pass</button>
+    <button id="swap" hidden>Swap sides</button>
+    <button id="undo" disabled>Undo</button>
+    <button id="save">Save</button>
+    <button id="load">Load</button>
+    <input type="file" id="loadFile" accept=".txt" hidden>
+  </div>
+
+  <div id="status"></div>
+
+  <div id="main">
+    <canvas id="board" width="640" height="640"></canvas>
+    <div id="historyPanel">
+      <h3>History</h3>
+      <ol id="historyList"></ol>
+    </div>
+  </div>
+
+  <div id="legend">
+    <p><strong>Go phase:</strong> place and capture stones as in Go. Ends when both players pass in a row.</p>
+    <p><strong>Hex phase:</strong> starts automatically after the double pass. No more captures — place stones until one side connects. Black connects left↔right, White connects top↔bottom. The faint diagonal lines show the extra adjacency that makes the square grid behave like a Hex board.</p>
+    <p>The small plus mark on the board shows the last move played.</p>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
