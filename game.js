@@ -200,6 +200,14 @@ function pass() {
   swapAvailable = false;
   if (passCount >= 2) {
     phase = 'hex';
+    // A connection may already exist from the Go phase. Hex geometry
+    // guarantees at most one color can be connected.
+    for (const color of [BLACK, WHITE]) {
+      if (checkHexWin(color)) {
+        phase = 'over';
+        winner = color;
+      }
+    }
   }
   commit(snap, { color: moveColor, action: 'pass' });
   render();
